@@ -28,6 +28,7 @@ public class EnrollmentsController : Controller
         _userManager = userManager;
     }
 
+    // Öğrenciyi kursa kaydeder.
     [HttpPost("kurslar/kaydol")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Enroll(int courseId)
@@ -51,6 +52,7 @@ public class EnrollmentsController : Controller
         return RedirectToAction("Details", "Courses", new { id = courseId });
     }
 
+    // Öğrencinin kayıtlı kurslarını ilerleme bilgisiyle listeler.
     [HttpGet("kurslarim")]
     public async Task<IActionResult> MyCourses()
     {
@@ -84,6 +86,7 @@ public class EnrollmentsController : Controller
         return View(model);
     }
 
+    // Dersi tamamlandı olarak işaretler ve kazanılan rozetleri kontrol eder.
     [HttpPost("dersler/tamamla")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> CompleteLesson(int lessonId)

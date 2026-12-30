@@ -13,8 +13,9 @@ public class EnrollmentService
         _context = context;
     }
 
-    // Enrollment (Kayıt)
+    // Kursa kayıt işlemleri
 
+    // Öğrencinin kursa kayıtlı olup olmadığını kontrol eder.
     public async Task<bool> IsEnrolledAsync(string studentId, int courseId)
     {
         return await _context.Enrollments
@@ -22,6 +23,7 @@ public class EnrollmentService
             .AnyAsync(e => e.StudentId == studentId && e.CourseId == courseId);
     }
 
+    // Öğrenciyi kursa kaydeder ve işlemin sonucunu döndürür.
     public async Task<EnrollmentResult> EnrollmentResultAsync(string studentId, int courseId)
     {
         bool courseExists = await _context.Courses
@@ -48,6 +50,7 @@ public class EnrollmentService
         return EnrollmentResult.Enrolled;
     }
 
+    // Öğrencinin kayıtlı olduğu kursları getirir.
     public async Task<List<Enrollment>> GetStudentEnrollmentsAsync(string studentId)
     {
         return await _context.Enrollments
@@ -61,8 +64,9 @@ public class EnrollmentService
             .ToListAsync();
     }
 
-    // Progress (Ders İlerlemesi)
+    // Ders ilerleme işlemleri
 
+    // Kursa kayıtlı öğrencinin dersini tamamlandı olarak kaydeder.
     public async Task<LessonProgressResult> CompleteLessonAsync(string studentId, int lessonId)
     {
         Lesson? lesson = await _context.Lessons
@@ -98,6 +102,7 @@ public class EnrollmentService
         return LessonProgressResult.Completed;
     }
 
+    // Öğrencinin kurstaki ilerleme yüzdesini hesaplar.
     public async Task<CourseProgressResult> GetCourseProgressAsync(string studentId, int courseId)
     {
         List<int> lessonIds = await _context.Lessons

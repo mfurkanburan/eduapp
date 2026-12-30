@@ -15,8 +15,9 @@ public class ProfileService
         _enrollmentService = enrollmentService;
     }
 
-    // Statistic (İstatistik)
+    // İstatistik işlemleri
 
+    // Öğrencinin kayıtlı olduğu kurs sayısını getirir.
     public async Task<int> GetEnrolledCourseCountAsync(string userId)
     {
         return await _context.Enrollments
@@ -24,6 +25,7 @@ public class ProfileService
             .CountAsync(e => e.StudentId == userId);
     }
 
+    // Eğitmenin oluşturduğu kurs sayısını getirir.
     public async Task<int> GetInstructorCourseCountAsync(string userId)
     {
         return await _context.Courses
@@ -31,6 +33,7 @@ public class ProfileService
             .CountAsync(c => c.InstructorId == userId);
     }
 
+    // Öğrencinin kurs, ders ve genel ilerleme istatistiklerini hesaplar.
     public async Task<ProfileStatisticsResult> GetStudentStatisticsAsync(string studentId)
     {
         List<int> enrolledCourseIds = await _context.Enrollments
@@ -69,8 +72,9 @@ public class ProfileService
         };
     }
 
-    // Badge (Rozet)
+    // Rozet işlemleri
 
+    // Öğrencinin tamamladığı ders ve kurs sayısına göre rozet verir.
     public async Task CheckAndAssignBadgesAsync(string userId)
     {
         ProfileStatisticsResult stats = await GetStudentStatisticsAsync(userId);
@@ -96,6 +100,7 @@ public class ProfileService
         }
     }
 
+    // Kullanıcının kazandığı rozetleri getirir.
     public async Task<List<UserBadge>> GetUserBadgesAsync(string userId)
     {
         return await _context.UserBadges
@@ -106,6 +111,7 @@ public class ProfileService
             .ToListAsync();
     }
 
+    // Kullanıcıda yoksa rozeti ekler.
     private async Task AwardBadgeAsync(string userId, int badgeId)
     {
         bool alreadyHasBadge = await _context.UserBadges

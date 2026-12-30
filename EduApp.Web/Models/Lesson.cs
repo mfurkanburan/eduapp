@@ -1,5 +1,6 @@
 namespace EduApp.Web.Models;
 
+// Bölüme ait dersi tutar.
 public class Lesson
 {
     public int Id { get; set; }

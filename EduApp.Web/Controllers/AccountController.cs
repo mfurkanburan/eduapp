@@ -18,6 +18,7 @@ public class AccountController : Controller
         _signInManager = signInManager;
     }
     
+    // Kayıt sayfasını gösterir.
     [AllowAnonymous]
     [HttpGet("kayit")]
     public IActionResult Register()
@@ -30,6 +31,7 @@ public class AccountController : Controller
         return View(new RegisterViewModel());
     }
 
+    // Yeni kullanıcıyı seçtiği rolle kaydeder ve oturumunu açar.
     [AllowAnonymous]
     [HttpPost("kayit")]
     [ValidateAntiForgeryToken]
@@ -96,6 +98,7 @@ public class AccountController : Controller
         return RedirectToAction("Index", "Home");
     }
 
+    // Identity hatalarını Türkçe mesaj olarak forma ekler.
     private void AddIdentityErrors(IdentityResult result)
     {
         foreach (IdentityError error in result.Errors)
@@ -104,6 +107,7 @@ public class AccountController : Controller
         }
     }
 
+    // Giriş sayfasını gösterir.
     [AllowAnonymous]
     [HttpGet("giris")]
     public IActionResult Login(string? returnUrl = null)
@@ -121,6 +125,7 @@ public class AccountController : Controller
         return View(model);
     }
 
+    // Kullanıcının e-posta ve parolasını kontrol ederek oturumunu açar.
     [AllowAnonymous]
     [HttpPost("giris")]
     [ValidateAntiForgeryToken]
@@ -168,6 +173,7 @@ public class AccountController : Controller
         return View(model);
     }
 
+    // Kullanıcının oturumunu kapatır.
     [Authorize]
     [HttpPost("cikis")]
     [ValidateAntiForgeryToken]
@@ -178,6 +184,7 @@ public class AccountController : Controller
         return RedirectToAction("Index", "Home");
     }
 
+    // Yetkisiz erişim sayfasını gösterir.
     [AllowAnonymous]
     [HttpGet("erisim-engellendi")]
     public IActionResult AccessDenied()

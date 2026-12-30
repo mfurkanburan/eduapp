@@ -2,6 +2,7 @@ using EduApp.Web.Models.Identity;
 
 namespace EduApp.Web.Models;
 
+// Öğrencinin tamamladığı dersi tutar.
 public class LessonProgress
 {
     public int Id { get; set; }

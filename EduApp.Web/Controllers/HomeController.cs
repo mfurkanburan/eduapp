@@ -15,6 +15,7 @@ public class HomeController : Controller
         _courseService = courseService;
     }
 
+    // Ana sayfayı gösterir.
     [HttpGet("/")]
     public async Task<IActionResult> Index()
     {
@@ -22,6 +23,7 @@ public class HomeController : Controller
         return View(model);
     }
 
+    // Hata sayfasını gösterir.
     [HttpGet("/hata")]
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
     public IActionResult Error()

@@ -1,5 +1,6 @@
 namespace EduApp.Web.Models;
 
+// Rozet bilgilerini tutar.
 public class Badge
 {
     public int Id { get; set; }

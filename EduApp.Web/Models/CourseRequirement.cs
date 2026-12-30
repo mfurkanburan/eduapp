@@ -1,5 +1,6 @@
 namespace EduApp.Web.Models;
 
+// Kurs gereksinimini tutar.
 public class CourseRequirement
 {
     public int Id { get; set; }

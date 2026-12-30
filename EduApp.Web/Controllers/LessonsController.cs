@@ -26,6 +26,7 @@ public class LessonsController : Controller
         _enrollmentService = enrollmentService;
     }
 
+    // Seçilen türe göre ders ekleme sayfasını gösterir.
     [Authorize(Roles = ApplicationRoles.InstructorOrAdmin)]
     [HttpGet("bolumler/{sectionId:int}/dersler/yeni")]
     public async Task<IActionResult> Create(int sectionId, LessonType type = LessonType.Text)
@@ -52,6 +53,7 @@ public class LessonsController : Controller
         return View(model);
     }
 
+    // Yeni dersi metin, materyal veya video türüne göre kaydeder.
     [Authorize(Roles = ApplicationRoles.InstructorOrAdmin)]
     [HttpPost("bolumler/{sectionId:int}/dersler/yeni")]
     [ValidateAntiForgeryToken]
@@ -130,6 +132,7 @@ public class LessonsController : Controller
         return RedirectToAction("Details", "Courses", new { id = model.CourseId, lessonId = lesson.Id });
     }
 
+    // Hatalı formda ders ekleme sayfasının kurs ve bölüm bilgilerini doldurur.
     private static void PrepareCreateViewModel(CreateLessonViewModel model, CourseSection section)
     {
         model.CourseSectionId = section.Id;
@@ -138,6 +141,7 @@ public class LessonsController : Controller
         model.SectionTitle = section.Title;
     }
 
+    // Ders düzenleme sayfasını gösterir.
     [Authorize(Roles = ApplicationRoles.InstructorOrAdmin)]
     [HttpGet("dersler/{id:int}/duzenle")]
     public async Task<IActionResult> Edit(int id)
@@ -170,6 +174,7 @@ public class LessonsController : Controller
         return View(model);
     }
 
+    // Dersin bilgilerini ve içeriğini türüne göre günceller.
     [Authorize(Roles = ApplicationRoles.InstructorOrAdmin)]
     [HttpPost("dersler/{id:int}/duzenle")]
     [ValidateAntiForgeryToken]
@@ -253,6 +258,7 @@ public class LessonsController : Controller
         return RedirectToAction("Details", "Courses", new { id = model.CourseId, lessonId = existingLesson.Id });
     }
 
+    // Hatalı formda ders düzenleme sayfasının mevcut bilgilerini doldurur.
     private static void PrepareEditViewModel(EditLessonViewModel model, Lesson existingLesson)
     {
         model.CourseSectionId = existingLesson.CourseSectionId;
@@ -263,6 +269,7 @@ public class LessonsController : Controller
         model.ExistingMaterialPath = existingLesson.MaterialPath;
     }
 
+    // Ders silme onay sayfasını gösterir.
     [Authorize(Roles = ApplicationRoles.InstructorOrAdmin)]
     [HttpGet("dersler/{id:int}/sil")]
     public async Task<IActionResult> Delete(int id)
@@ -291,6 +298,7 @@ public class LessonsController : Controller
         return View(model);
     }
 
+    // Dersi ve varsa materyal dosyasını siler.
     [Authorize(Roles = ApplicationRoles.InstructorOrAdmin)]
     [HttpPost("dersler/{id:int}/sil")]
     [ValidateAntiForgeryToken]
@@ -321,6 +329,7 @@ public class LessonsController : Controller
         return RedirectToAction("Details", "Courses", new { id = course.Id });
     }
 
+    // Ders içeriğini zararlı kodlardan temizler ve boş olup olmadığını kontrol eder.
     private string SanitizeLessonContent(string? content)
     {
         string sanitized = new HtmlSanitizer().Sanitize(content ?? "").Trim();
@@ -334,6 +343,7 @@ public class LessonsController : Controller
         return sanitized;
     }
 
+    // YouTube bağlantısını sayfaya gömülebilir adrese dönüştürür.
     private static string? GetYouTubeEmbedUrl(string? url)
     {
         if (string.IsNullOrWhiteSpace(url)) return null;
@@ -348,6 +358,7 @@ public class LessonsController : Controller
             : null;
     }
 
+    // Ders materyalini yalnızca yetkili kullanıcılara açar.
     [HttpGet("dersler/{id:int}/materyal")]
     public async Task<IActionResult> Material(int id)
     {

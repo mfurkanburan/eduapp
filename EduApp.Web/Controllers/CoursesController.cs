@@ -30,6 +30,7 @@ public class CoursesController : Controller
         _enrollmentService = enrollmentService;
     }
 
+    // Kursları arama, filtreleme ve sayfalama ile listeler.
     [AllowAnonymous]
     [HttpGet("kurslar")]
     public async Task<IActionResult> Index(string? search, int? categoryId, CourseLevel? level, int page = 1)
@@ -71,6 +72,7 @@ public class CoursesController : Controller
         return View(model);
     }
 
+    // Kurs ekleme sayfasını gösterir.
     [Authorize(Roles = ApplicationRoles.Instructor)]
     [HttpGet("kurslar/yeni")]
     public async Task<IActionResult> Create()
@@ -83,6 +85,7 @@ public class CoursesController : Controller
         return View(model);
     }
 
+    // Yeni kursu kapak görseli ve gereksinimleriyle birlikte kaydeder.
     [Authorize(Roles = ApplicationRoles.Instructor)]
     [HttpPost("kurslar/yeni")]
     [ValidateAntiForgeryToken]
@@ -140,6 +143,7 @@ public class CoursesController : Controller
         return RedirectToAction(nameof(Index));
     }
 
+    // Kurs detaylarını, seçilen dersi ve öğrencinin ilerlemesini gösterir.
     [AllowAnonymous]
     [HttpGet("kurslar/{id:int}")]
     public async Task<IActionResult> Details(int id, int? lessonId)
@@ -273,6 +277,7 @@ public class CoursesController : Controller
         return View(model);
     }
 
+    // Kurs düzenleme sayfasını gösterir.
     [Authorize(Roles = ApplicationRoles.InstructorOrAdmin)]
     [HttpGet("kurslar/{id:int}/duzenle")]
     public async Task<IActionResult> Edit(int id)
@@ -303,6 +308,7 @@ public class CoursesController : Controller
         return View(model);
     }
 
+    // Kurs bilgilerini, gereksinimlerini ve kapak görselini günceller.
     [Authorize(Roles = ApplicationRoles.InstructorOrAdmin)]
     [HttpPost("kurslar/{id:int}/duzenle")]
     [ValidateAntiForgeryToken]
@@ -399,6 +405,7 @@ public class CoursesController : Controller
         return RedirectToAction(nameof(Details), new { id = model.Id });
     }
 
+    // Kurs silme onay sayfasını gösterir.
     [Authorize(Roles = ApplicationRoles.InstructorOrAdmin)]
     [HttpGet("kurslar/{id:int}/sil")]
     public async Task<IActionResult> Delete(int id)
@@ -419,6 +426,7 @@ public class CoursesController : Controller
         return View(model);
     }
 
+    // Kursu, kapak görseli ve materyal dosyalarıyla birlikte siler.
     [Authorize(Roles = ApplicationRoles.InstructorOrAdmin)]
     [HttpPost("kurslar/{id:int}/sil")]
     [ValidateAntiForgeryToken]
@@ -452,6 +460,7 @@ public class CoursesController : Controller
         return RedirectToAction(nameof(Index));
     }
 
+    // Metindeki her satırı ayrı bir kurs gereksinimine dönüştürür.
     private static List<CourseRequirement> CreateRequirements(string requirementsText)
     {
         string[] requirementLines = requirementsText.Split(
@@ -476,6 +485,7 @@ public class CoursesController : Controller
         return requirements;
     }
 
+    // Eğitmenin kendi kurslarını listeler.
     [Authorize(Roles = ApplicationRoles.Instructor)]
     [HttpGet("egitmen/kurslarim")]
     public async Task<IActionResult> MyCourses()

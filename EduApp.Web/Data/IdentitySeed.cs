@@ -6,6 +6,7 @@ namespace EduApp.Web.Data;
 
 public static class IdentitySeed
 {
+    // Uygulama başlarken rolleri ve yönetici hesabını hazırlar.
     public static async Task SeedAsync(IServiceProvider serviceProvider, IConfiguration configuration)
     {
         RoleManager<IdentityRole> roleManager = serviceProvider.GetRequiredService<RoleManager<IdentityRole>>();
@@ -17,6 +18,7 @@ public static class IdentitySeed
         await CreateAdminUserAsync(userManager, configuration);
     }
 
+    // Eksik olan kullanıcı rollerini oluşturur.
     public static async Task CreateRolesAsync(RoleManager<IdentityRole> roleManager)
     {
         string[] roleNames = { ApplicationRoles.Admin, ApplicationRoles.Instructor, ApplicationRoles.Student };
@@ -36,6 +38,7 @@ public static class IdentitySeed
         }
     }
 
+    // Ayarlarda bilgileri varsa yönetici hesabını oluşturur.
     private static async Task CreateAdminUserAsync(UserManager<ApplicationUser> userManager, IConfiguration configuration)
     {
         string? email = configuration["Admin:Email"];
@@ -80,6 +83,7 @@ public static class IdentitySeed
         }
     }
 
+    // Identity hatalarını tek bir mesajda birleştirir.
     private static string CreateErrorMessage(string title, IdentityResult result)
     {
         string errors = string.Join(", ", result.Errors.Select(e => e.Description));

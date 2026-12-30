@@ -17,6 +17,7 @@ public class FileService
         _environment = environment;
     }
 
+    // Görselin boyutunu ve uzantısını kontrol eder.
     public string? ValidateImage(IFormFile? file, bool isRequired = false, string label = "Görsel")
     {
         if (file is null)
@@ -44,6 +45,7 @@ public class FileService
         return null;
     }
 
+    // Ders materyalinin boyutunu ve uzantısını kontrol eder.
     public string? ValidateMaterial(IFormFile? file, bool isRequired = false)
     {
         if (file is null)
@@ -71,6 +73,7 @@ public class FileService
         return null;
     }
 
+    // Dosyayı herkese açık uploads klasörüne kaydeder.
     public async Task<string> SaveFileAsync(IFormFile file, string folder)
     {
         string ext = Path.GetExtension(file.FileName).ToLowerInvariant();
@@ -88,6 +91,7 @@ public class FileService
         return $"/uploads/{folder}/{fileName}";
     }
 
+    // Dosyayı uploads klasöründen siler.
     public void DeleteFile(string? filePath, string folder)
     {
         if (string.IsNullOrWhiteSpace(filePath)) return;
@@ -106,6 +110,7 @@ public class FileService
         }
     }
 
+    // Dosyayı doğrudan bağlantıyla açılamayan Storage klasörüne kaydeder.
     public async Task<string> SavePrivateFileAsync(IFormFile file, string folder)
     {
         string ext = Path.GetExtension(file.FileName).ToLowerInvariant();
@@ -122,6 +127,7 @@ public class FileService
         return fileName;
     }
 
+    // Storage klasöründeki dosyanın yolunu bulur.
     public string? GetPrivateFilePath(string? storedFileName, string folder)
     {
         if (string.IsNullOrWhiteSpace(storedFileName)) return null;
@@ -137,6 +143,7 @@ public class FileService
         return File.Exists(physicalPath) ? physicalPath : null;
     }
 
+    // Dosyayı Storage klasöründen siler.
     public void DeletePrivateFile(string? storedFileName, string folder)
     {
         string? physicalPath = GetPrivateFilePath(storedFileName, folder);
@@ -147,6 +154,7 @@ public class FileService
         }
     }
 
+    // Dosyanın içerik türünü uzantısına göre belirler.
     public string GetContentType(string filePath)
     {
         FileExtensionContentTypeProvider provider = new FileExtensionContentTypeProvider();

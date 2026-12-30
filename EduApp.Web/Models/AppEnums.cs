@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Identity;
 
 namespace EduApp.Web.Models;
 
+// Kullanıcı rollerinin adlarını tutar.
 public static class ApplicationRoles
 {
     public const string Student = "Student";
@@ -11,6 +12,7 @@ public static class ApplicationRoles
     public const string InstructorOrAdmin = Instructor + "," + Admin;
 }
 
+// Rozetlerin veri tabanındaki numaralarını tutar.
 public static class BadgeIds
 {
     public const int FirstLesson = 1;
@@ -19,6 +21,7 @@ public static class BadgeIds
     public const int FiveCourses = 4;
 }
 
+// Kurs seviyelerini tanımlar.
 public enum CourseLevel
 {
     Beginner = 1,
@@ -28,6 +31,7 @@ public enum CourseLevel
 
 public static class CourseLevelExtensions
 {
+    // Kurs seviyesinin Türkçe adını döndürür.
     public static string ToDisplayName(this CourseLevel level)
     {
         return level switch
@@ -40,6 +44,7 @@ public static class CourseLevelExtensions
     }
 }
 
+// Ders türlerini tanımlar.
 public enum LessonType
 {
     Text = 1,
@@ -49,6 +54,7 @@ public enum LessonType
 
 public static class LessonTypeExtensions
 {
+    // Ders türünün Türkçe adını döndürür.
     public static string ToDisplayName(this LessonType type)
     {
         return type switch
@@ -61,12 +67,14 @@ public static class LessonTypeExtensions
     }
 }
 
+// Kayıt olurken seçilebilen rolleri tanımlar.
 public enum RegistrationRole
 {
     Student = 1,
     Instructor = 2
 }
 
+// Kategori silme işleminin sonuçlarını tanımlar.
 public enum CategoryDeleteResult
 {
     Deleted = 1,
@@ -74,6 +82,7 @@ public enum CategoryDeleteResult
     HasCourses = 3
 }
 
+// Kursa kayıt işleminin sonuçlarını tanımlar.
 public enum EnrollmentResult
 {
     Enrolled = 1,
@@ -81,6 +90,7 @@ public enum EnrollmentResult
     CourseNotFound = 3
 }
 
+// Ders tamamlama işleminin sonuçlarını tanımlar.
 public enum LessonProgressResult
 {
     Completed = 1,
@@ -91,6 +101,7 @@ public enum LessonProgressResult
 
 public static class AppExtensions
 {
+    // Kullanıcının kursu yönetme yetkisi olup olmadığını kontrol eder.
     public static bool CanManageCourse(this ClaimsPrincipal user, Course course)
     {
         if (user.IsInRole(ApplicationRoles.Admin)) return true;
@@ -100,6 +111,7 @@ public static class AppExtensions
         return !string.IsNullOrWhiteSpace(currentUserId) && course.InstructorId == currentUserId;
     }
 
+    // Identity hata kodunu Türkçe mesaja çevirir.
     public static string ToTurkishMessage(this IdentityError error)
     {
         return error.Code switch

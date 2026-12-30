@@ -2,6 +2,7 @@ using EduApp.Web.Models.Identity;
 
 namespace EduApp.Web.Models;
 
+// Kullanıcının kazandığı rozeti tutar.
 public class UserBadge
 {
     public int Id { get; set; }

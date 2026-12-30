@@ -7,6 +7,7 @@ namespace EduApp.Web.Data;
 
 public static class AppDataSeed
 {
+    // Örnek kullanıcıları, kategoriyi ve kursu oluşturur.
     public static async Task SeedAsync(IServiceProvider serviceProvider)
     {
         ApplicationDbContext context = serviceProvider.GetRequiredService<ApplicationDbContext>();
@@ -96,6 +97,7 @@ public static class AppDataSeed
         await context.SaveChangesAsync();
     }
 
+    // Kullanıcı yoksa oluşturur ve rolünü atar.
     private static async Task<ApplicationUser> EnsureUserAsync(
         UserManager<ApplicationUser> userManager,
         string email,

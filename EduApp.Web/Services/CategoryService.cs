@@ -14,6 +14,7 @@ public class CategoryService
         _context = context;
     }
 
+    // Kategorileri kurs sayısına göre sıralayarak getirir.
     public async Task<List<Category>> GetAllCategoriesAsync()
     {
         return await _context.Categories
@@ -23,6 +24,7 @@ public class CategoryService
             .ToListAsync();
     }
 
+    // Kategorileri kurs sayılarıyla birlikte getirir.
     public async Task<List<CategoryListItemViewModel>> GetListCategoriesAsync()
     {
         return await _context.Categories
@@ -38,6 +40,7 @@ public class CategoryService
             .ToListAsync();
     }
 
+    // Kategoriyi numarasına göre getirir.
     public async Task<Category?> GetCategoryByIdAsync(int id)
     {
         return await _context.Categories
@@ -45,6 +48,7 @@ public class CategoryService
             .FirstOrDefaultAsync(c => c.Id == id);
     }
 
+    // Aynı adda başka bir kategori olup olmadığını kontrol eder.
     public async Task<bool> NameExistsAsync(string name, int? excludeId = null)
     {
         string normalizedName = name.Trim().ToLower();
@@ -56,12 +60,14 @@ public class CategoryService
             );
     }
 
+    // Yeni kategoriyi veri tabanına ekler.
     public async Task CreateCategoryAsync(Category category)
     {
         _context.Categories.Add(category);
         await _context.SaveChangesAsync();
     }
 
+    // Kategorinin adını günceller.
     public async Task<bool> UpdateCategoryAsync(Category category)
     {
         Category? existingCategory = await _context.Categories.FirstOrDefaultAsync(c => c.Id == category.Id);
@@ -75,6 +81,7 @@ public class CategoryService
         return true;
     }
 
+    // İçinde kurs yoksa kategoriyi siler ve sonucu döndürür.
     public async Task<CategoryDeleteResult> DeleteResultAsync(int id)
     {
         Category? category = await _context.Categories

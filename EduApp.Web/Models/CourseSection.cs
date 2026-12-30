@@ -1,5 +1,6 @@
 namespace EduApp.Web.Models;
 
+// Kursun bölümünü tutar.
 public class CourseSection
 {
     public int Id { get; set; }

@@ -23,6 +23,7 @@ public class CourseSectionsController : Controller
         _fileService = fileService;
     }
 
+    // Bölüm ekleme sayfasını gösterir.
     [HttpGet("kurslar/{courseId:int}/bolumler/yeni")]
     public async Task<IActionResult> Create(int courseId)
     {
@@ -41,6 +42,7 @@ public class CourseSectionsController : Controller
         return View(model);
     }
 
+    // Kursun sonuna yeni bölüm ekler.
     [HttpPost("kurslar/{courseId:int}/bolumler/yeni")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Create(int courseId, CreateSectionViewModel model)
@@ -74,6 +76,7 @@ public class CourseSectionsController : Controller
         return RedirectToAction("Details", "Courses", new { id = courseId });
     }
 
+    // Bölüm düzenleme sayfasını gösterir.
     [HttpGet("bolumler/{id:int}/duzenle")]
     public async Task<IActionResult> Edit(int id)
     {
@@ -97,6 +100,7 @@ public class CourseSectionsController : Controller
         return View(model);
     }
 
+    // Bölümün başlığını ve sırasını günceller.
     [HttpPost("bolumler/{id:int}/duzenle")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Edit(EditSectionViewModel model)
@@ -131,6 +135,7 @@ public class CourseSectionsController : Controller
         return RedirectToAction("Details", "Courses", new { id = model.CourseId });
     }
 
+    // Bölüm silme onay sayfasını gösterir.
     [HttpGet("bolumler/{id:int}/sil")]
     public async Task<IActionResult> Delete(int id)
     {
@@ -154,6 +159,7 @@ public class CourseSectionsController : Controller
         return View(model);
     }
 
+    // Bölümü, dersleri ve materyal dosyalarıyla birlikte siler.
     [HttpPost("bolumler/{id:int}/sil")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Delete(DeleteSectionViewModel model)

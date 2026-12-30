@@ -16,6 +16,7 @@ public class AdminController : Controller
         _courseService = courseService;
     }
 
+    // Yönetici panelini gösterir.
     [HttpGet("yonetim")]
     public async Task<IActionResult> Index()
     {

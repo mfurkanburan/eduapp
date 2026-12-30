@@ -7,18 +7,20 @@ using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
+// MVC yapısını ekler.
 builder.Services.AddControllersWithViews();
 
+// URL adreslerini küçük harfli yapar.
 builder.Services.AddRouting(options => options.LowercaseUrls = true);
 
-// DB - EduAppDb
+// SQLite veri tabanı bağlantısını tanımlar.
 string connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
     ?? "Data Source=eduApp.db";
 
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlite(connectionString));
 
+// Üyelik, parola ve hesap kilitleme kurallarını belirler.
 builder.Services.AddIdentity<ApplicationUser, IdentityRole>(
     options =>
     {
@@ -35,6 +37,7 @@ builder.Services.AddIdentity<ApplicationUser, IdentityRole>(
 .AddEntityFrameworkStores<ApplicationDbContext>()
 .AddDefaultTokenProviders();
 
+// Oturum çerezini ve yönlendirme adreslerini ayarlar.
 builder.Services.ConfigureApplicationCookie(
     options =>
     {
@@ -48,7 +51,7 @@ builder.Services.ConfigureApplicationCookie(
     }
 );
 
-// DI - Services
+// Servis sınıflarını projeye tanıtır.
 builder.Services.AddScoped<FileService>();
 builder.Services.AddScoped<CategoryService>();
 builder.Services.AddScoped<CourseService>();
@@ -58,29 +61,33 @@ builder.Services.AddScoped<ProfileService>();
 
 var app = builder.Build();
 
+// Uygulama başlarken rolleri ve örnek verileri ekler.
 using (IServiceScope scope = app.Services.CreateScope())
 {
     await IdentitySeed.SeedAsync(scope.ServiceProvider, builder.Configuration);
     await AppDataSeed.SeedAsync(scope.ServiceProvider);
 }
 
-// Configure the HTTP request pipeline.
+// Yayın ortamında hata sayfasını ve HSTS güvenliğini etkinleştirir.
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/hata");
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
 
+// HTTPS yönlendirmesini ve URL eşleştirmesini etkinleştirir.
 app.UseHttpsRedirection();
 app.UseRouting();
 
+// Kimlik doğrulama ve yetki kontrolünü etkinleştirir.
 app.UseAuthentication();
 app.UseAuthorization();
 
+// CSS, JavaScript ve görsel dosyalarını sunar.
 app.UseStaticFiles();
 app.MapStaticAssets();
 
+// Varsayılan sayfa yönlendirmesini tanımlar.
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}")

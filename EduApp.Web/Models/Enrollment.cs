@@ -2,6 +2,7 @@ using EduApp.Web.Models.Identity;
 
 namespace EduApp.Web.Models;
 
+// Öğrencinin kursa kaydını tutar.
 public class Enrollment
 {
     public int Id { get; set; }

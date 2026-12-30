@@ -14,8 +14,9 @@ public class CurriculumService
         _context = context;
     }
 
-    // Section (Bölüm)
+    // Bölüm işlemleri
 
+    // Bölümü kursu ve dersleriyle birlikte getirir.
     public async Task<CourseSection?> GetCourseSectionByIdAsync(int id)
     {
         return await _context.CourseSections
@@ -25,6 +26,7 @@ public class CurriculumService
             .FirstOrDefaultAsync(section => section.Id == id);
     }
 
+    // Kursa eklenecek yeni bölümün sıra numarasını bulur.
     public async Task<int> GetNextSectionOrderAsync(int courseId)
     {
         int? maximumOrder = await _context.CourseSections
@@ -34,12 +36,14 @@ public class CurriculumService
         return (maximumOrder ?? 0) + 1;
     }
 
+    // Yeni bölümü veri tabanına ekler.
     public async Task CreateCourseSectionAsync(CourseSection courseSection)
     {
         _context.CourseSections.Add(courseSection);
         await _context.SaveChangesAsync();
     }
 
+    // Bölümün başlığını ve sırasını günceller.
     public async Task UpdateCourseSectionAsync(CourseSection courseSection)
     {
         List<CourseSection> sections = await _context.CourseSections
@@ -68,6 +72,7 @@ public class CurriculumService
         await SaveSectionOrderAsync(sections);
     }
 
+    // Bölümü siler ve kalan bölümleri yeniden sıralar.
     public async Task<bool> DeleteCourseSectionAsync(int id)
     {
         CourseSection? section = await _context.CourseSections
@@ -85,6 +90,7 @@ public class CurriculumService
         return true;
     }
 
+    // Kursun bölümlerini 1'den başlayarak yeniden sıralar.
     public async Task ReorderCourseSectionsAsync(int courseId)
     {
         List<CourseSection> sections = await _context.CourseSections
@@ -98,6 +104,7 @@ public class CurriculumService
         await SaveSectionOrderAsync(sections);
     }
 
+    // Bölüm sırasını, numaralar çakışmadan iki adımda kaydeder.
     private async Task SaveSectionOrderAsync(List<CourseSection> sections)
     {
         await using IDbContextTransaction transaction = await _context.Database.BeginTransactionAsync();
@@ -118,8 +125,9 @@ public class CurriculumService
         await transaction.CommitAsync();
     }
 
-    // Lesson (Ders)
+    // Ders işlemleri
 
+    // Dersi bölümü ve kursuyla birlikte getirir.
     public async Task<Lesson?> GetLessonByIdAsync(int lessonId)
     {
         return await _context.Lessons
@@ -129,6 +137,7 @@ public class CurriculumService
             .FirstOrDefaultAsync(lesson => lesson.Id == lessonId);
     }
 
+    // Bölüme eklenecek yeni dersin sıra numarasını bulur.
     public async Task<int> GetNextOrderAsync(int sectionId)
     {
         int? maximumOrder = await _context.Lessons
@@ -138,12 +147,14 @@ public class CurriculumService
         return (maximumOrder ?? 0) + 1;
     }
 
+    // Yeni dersi veri tabanına ekler.
     public async Task CreateLessonAsync(Lesson lesson)
     {
         _context.Lessons.Add(lesson);
         await _context.SaveChangesAsync();
     }
 
+    // Dersin bilgilerini ve sırasını günceller.
     public async Task UpdateLessonAsync(Lesson lesson)
     {
         List<Lesson> lessons = await _context.Lessons
@@ -175,6 +186,7 @@ public class CurriculumService
         await SaveLessonOrderAsync(lessons);
     }
 
+    // Dersi siler ve kalan dersleri yeniden sıralar.
     public async Task<bool> DeleteLessonAsync(int id)
     {
         Lesson? lesson = await _context.Lessons
@@ -192,6 +204,7 @@ public class CurriculumService
         return true;
     }
 
+    // Bölümün derslerini 1'den başlayarak yeniden sıralar.
     public async Task ReorderLessonsAsync(int sectionId)
     {
         List<Lesson> lessons = await _context.Lessons
@@ -205,6 +218,7 @@ public class CurriculumService
         await SaveLessonOrderAsync(lessons);
     }
 
+    // Ders sırasını, numaralar çakışmadan iki adımda kaydeder.
     private async Task SaveLessonOrderAsync(List<Lesson> lessons)
     {
         await using IDbContextTransaction transaction = await _context.Database.BeginTransactionAsync();

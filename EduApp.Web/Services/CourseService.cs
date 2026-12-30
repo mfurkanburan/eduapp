@@ -15,12 +15,14 @@ public class CourseService
         _context = context;
     }
 
+    // Yeni kursu veri tabanına ekler.
     public async Task CreateCourseAsync(Course course)
     {
         _context.Courses.Add(course);
         await _context.SaveChangesAsync();
     }
 
+    // Kursu bölümleri, dersleri ve gereksinimleriyle birlikte getirir.
     public async Task<Course?> GetCourseByIdAsync(int id)
     {
         return await _context.Courses
@@ -33,6 +35,7 @@ public class CourseService
             .FirstOrDefaultAsync(c => c.Id == id);
     }
 
+    // Kurs bilgilerini ve gereksinimlerini günceller.
     public async Task<bool> UpdateCourseAsync(Course course)
     {
         Course? existingCourse = await _context.Courses
@@ -56,6 +59,7 @@ public class CourseService
         return true;
     }
 
+    // Kursu veri tabanından siler.
     public async Task<bool> DeleteCourseAsync(int id)
     {
         Course? course = await _context.Courses.FirstOrDefaultAsync(c => c.Id == id);
@@ -69,6 +73,7 @@ public class CourseService
         return true;
     }
 
+    // Kursları arama ve filtrelere göre sayfalayarak getirir.
     public async Task<PagedCoursesResult> GetAllCoursesAsync(
         string? search,
         int? categoryId,
@@ -133,12 +138,14 @@ public class CourseService
 
     private static readonly CompareInfo TurkishCompare = CultureInfo.GetCultureInfo("tr-TR").CompareInfo;
 
+    // Türkçe büyük-küçük harf farkını gözetmeden metin içinde arama yapar.
     private static bool ContainsTurkish(string? source, string term)
     {
         return !string.IsNullOrWhiteSpace(source)
             && TurkishCompare.IndexOf(source, term, CompareOptions.IgnoreCase) >= 0;
     }
 
+    // Silinecek kursu bölümleri ve dersleriyle birlikte getirir.
     public async Task<Course?> GetCourseForDeleteAsync(int id)
     {
         return await _context.Courses
@@ -148,6 +155,7 @@ public class CourseService
             .FirstOrDefaultAsync(c => c.Id == id);
     }
 
+    // Eğitmenin kurslarını bölüm, ders ve öğrenci sayılarıyla getirir.
     public async Task<List<InstructorCourseViewModel>> GetInstructorCoursesAsync(string instructorId)
     {
         return await _context.Courses
@@ -169,6 +177,7 @@ public class CourseService
             .ToListAsync();
     }
 
+    // Yönetici paneli için toplam sayıları ve tüm kursları getirir.
     public async Task<AdminDashboardViewModel> GetAdminDashboardAsync()
     {
         List<AdminCourseItemViewModel> courses = await _context.Courses
@@ -200,6 +209,7 @@ public class CourseService
         };
     }
 
+    // Ana sayfa için son kursları, kategorileri ve toplam sayıları getirir.
     public async Task<HomeViewModel> GetHomePageDataAsync()
     {
         List<CourseListItemViewModel> latestCourses = await _context.Courses

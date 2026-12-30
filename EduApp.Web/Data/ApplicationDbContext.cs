@@ -12,6 +12,7 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
     {
     }
 
+    // Tablo ilişkilerini, alan kurallarını ve başlangıç rozetlerini tanımlar.
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
@@ -151,7 +152,7 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
             entity.HasIndex(userBadge => new { userBadge.UserId, userBadge.BadgeId }).IsUnique();
         });
 
-        // Badge Seed
+        // Başlangıç rozetlerini ekler.
         modelBuilder.Entity<Badge>().HasData(
             new Badge { Id = 1, Name = "İlk Ders", Description = "İlk dersini tamamladın.", Icon = "📕" },
             new Badge { Id = 2, Name = "10 Ders", Description = "10 ders tamamladın.", Icon = "🚀" },

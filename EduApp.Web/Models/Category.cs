@@ -1,5 +1,6 @@
 namespace EduApp.Web.Models;
 
+// Kurs kategorisini tutar.
 public class Category
 {
     public int Id { get; set; }

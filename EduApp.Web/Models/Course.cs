@@ -2,6 +2,7 @@ using EduApp.Web.Models.Identity;
 
 namespace EduApp.Web.Models;
 
+// Kurs bilgilerini tutar.
 public class Course
 {
     public int Id { get; set; }

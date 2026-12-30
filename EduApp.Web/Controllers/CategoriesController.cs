@@ -16,6 +16,7 @@ public class CategoriesController : Controller
         _categoryService = categoryService;
     }
 
+    // Kategorileri listeler.
     [HttpGet("yonetim/kategoriler")]
     public async Task<IActionResult> Index()
     {
@@ -23,12 +24,14 @@ public class CategoriesController : Controller
         return View(categories);
     }
 
+    // Kategori ekleme sayfasını gösterir.
     [HttpGet("yonetim/kategoriler/yeni")]
     public IActionResult Create()
     {
         return View(new CreateCategoryViewModel());
     }
 
+    // Aynı adda kategori yoksa yeni kategoriyi kaydeder.
     [HttpPost("yonetim/kategoriler/yeni")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Create(CreateCategoryViewModel model)
@@ -61,6 +64,7 @@ public class CategoriesController : Controller
         return RedirectToAction(nameof(Index));
     }
 
+    // Kategori düzenleme sayfasını gösterir.
     [HttpGet("yonetim/kategoriler/{id:int}/duzenle")]
     public async Task<IActionResult> Edit(int id)
     {
@@ -77,6 +81,7 @@ public class CategoriesController : Controller
         return View(model);
     }
 
+    // Kategorinin adını günceller.
     [HttpPost("yonetim/kategoriler/{id:int}/duzenle")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Edit(EditCategoryViewModel model)
@@ -116,6 +121,7 @@ public class CategoriesController : Controller
         return RedirectToAction(nameof(Index));
     }
 
+    // Kategori silme onay sayfasını gösterir.
     [HttpGet("yonetim/kategoriler/{id:int}/sil")]
     public async Task<IActionResult> Delete(int id)
     {
@@ -137,6 +143,7 @@ public class CategoriesController : Controller
         return View(model);
     }
 
+    // İçinde kurs bulunmayan kategoriyi siler.
     [HttpPost("yonetim/kategoriler/{id:int}/sil")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Delete(DeleteCategoryViewModel model)

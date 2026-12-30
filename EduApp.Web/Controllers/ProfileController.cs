@@ -28,6 +28,7 @@ public class ProfileController : Controller
         _signInManager = signInManager;
     }
 
+    // Kullanıcının profilini, istatistiklerini ve rozetlerini gösterir.
     [HttpGet("profil")]
     public async Task<IActionResult> Index()
     {
@@ -86,6 +87,7 @@ public class ProfileController : Controller
         return View(model);
     }
 
+    // Kullanıcı rolünün Türkçe adını döndürür.
     private static string GetRoleDisplayName(IEnumerable<string> roles)
     {
         if (roles.Contains(ApplicationRoles.Student))
@@ -106,6 +108,7 @@ public class ProfileController : Controller
         return "Rol Bilinmiyor";
     }
 
+    // Profil düzenleme sayfasını gösterir.
     [HttpGet("profil/duzenle")]
     public async Task<IActionResult> Edit()
     {
@@ -124,6 +127,7 @@ public class ProfileController : Controller
         return View(model);
     }
 
+    // Ad, soyad ve profil fotoğrafını günceller.
     [HttpPost("profil/duzenle")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Edit(EditProfileViewModel model)
@@ -192,12 +196,14 @@ public class ProfileController : Controller
         return RedirectToAction(nameof(Index));
     }
 
+    // Parola değiştirme sayfasını gösterir.
     [HttpGet("profil/parola")]
     public IActionResult ChangePassword()
     {
         return View(new ChangePasswordViewModel());
     }
 
+    // Mevcut parolayı doğrulayarak yeni parolayı kaydeder.
     [HttpPost("profil/parola")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> ChangePassword(ChangePasswordViewModel model)

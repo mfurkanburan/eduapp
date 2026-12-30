@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Identity;
 
 namespace EduApp.Web.Models.Identity;
 
+// Identity kullanıcısına ad, soyad ve profil fotoğrafı gibi alanlar ekler.
 public class ApplicationUser : IdentityUser
 {
     public string FirstName { get; set; } = "";

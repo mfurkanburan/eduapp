@@ -3,7 +3,7 @@ using EduApp.Web.Models;
 
 namespace EduApp.Web.ViewModels;
 
-// Course List (Kurs Listesi)
+// Kurs listesi modelleri
 
 public class PagedCoursesResult
 {
@@ -35,7 +35,7 @@ public class CourseListItemViewModel
     public string? InstructorProfileImagePath { get; set; }
 }
 
-// Course Details (Kurs Detayları)
+// Kurs detay modelleri
 
 public class CourseDetailsViewModel
 {
@@ -116,7 +116,7 @@ public class SelectedLessonViewModel
     public string SectionTitle { get; set; } = "";
 }
 
-// Course (Kurs)
+// Kurs ekleme ve düzenleme modelleri
 
 public class CreateCourseViewModel
 {
@@ -172,7 +172,7 @@ public class EditCourseViewModel
     public List<Category> Categories { get; set; } = new List<Category>();
 }
 
-// Section (Bölüm)
+// Bölüm modelleri
 
 public class CreateSectionViewModel
 {
@@ -208,7 +208,7 @@ public class DeleteSectionViewModel
     public int LessonCount { get; set; }
 }
 
-// Lesson (Ders)
+// Ders modelleri
 
 public class CreateLessonViewModel
 {
@@ -271,7 +271,7 @@ public class DeleteLessonViewModel
     public string? MaterialPath { get; set; }
 }
 
-// Instructor (Eğitmen)
+// Eğitmen paneli modeli
 
 public class InstructorCourseViewModel
 {
@@ -286,7 +286,7 @@ public class InstructorCourseViewModel
     public int StudentCount { get; set; }
 }
 
-// Home (Ana Sayfa)
+// Ana sayfa modeli
 
 public class HomeViewModel
 {
